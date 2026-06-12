@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildCon 2025 | The Future of Tech</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar container">
+            <div class="logo">BuildCon <span>25</span></div>
+            <div class="nav-links">
+                <a href="#schedule">Schedule</a>
+                <a href="#venue">Venue</a>
+                <a href="#tickets" class="btn btn-outline">Get Tickets</a>
+            </div>
+        </nav>
+        
+        <div class="hero-content container">
+            <p class="eyebrow">The Premier Developer Conference</p>
+            <h1>Code.<br>Create.<br>Conquer.</h1>
+            
+            <div class="event-meta">
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    November 15-17, 2025
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    Moscone Center, San Francisco
+                </div>
+            </div>
+
+            <div class="countdown" id="countdown">
+                <div class="cd-box">
+                    <span id="days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="cd-box">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="cd-box">
+                    <span id="minutes">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="cd-box">
+                    <span id="seconds">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="schedule" class="schedule section container">
+        <h2>Event Schedule</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-day="day1">Day 1 (Nov 15)</button>
+            <button class="tab-btn" data-day="day2">Day 2 (Nov 16)</button>
+            <button class="tab-btn" data-day="day3">Day 3 (Nov 17)</button>
+        </div>
+
+        <div class="schedule-grid" id="scheduleGrid">
+            </div>
+    </section>
+
+    <section id="venue" class="venue section container">
+        <div class="venue-content">
+            <h2>The Venue</h2>
+            <p>Join us at the iconic Moscone Center in the heart of San Francisco. Surrounded by world-class dining, hotels, and tech giants, it's the perfect hub for BuildCon 2025.</p>
+            <p><strong>Address:</strong> 747 Howard St, San Francisco, CA 94103</p>
+        </div>
+        <div class="venue-map">
+            <div class="map-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Interactive Map Loading...</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="tickets" class="tickets section container">
+        <h2>Secure Your Pass</h2>
+        
+        <div class="ticketing-layout">
+            
+            <div class="ticket-tiers">
+                <div class="ticket-card">
+                    <h3>General Admission</h3>
+                    <div class="price">$499</div>
+                    <ul class="features">
+                        <li>Access to all main stage keynotes</li>
+                        <li>Entry to exhibition hall</li>
+                        <li>Standard swag bag</li>
+                    </ul>
+                    <div class="qty-stepper">
+                        <button class="qty-btn minus" data-tier="general">−</button>
+                        <span class="qty-val" id="qty-general">0</span>
+                        <button class="qty-btn plus" data-tier="general">+</button>
+                    </div>
+                </div>
+
+                <div class="ticket-card popular">
+                    <div class="badge">Most Popular</div>
+                    <h3>Pro Pass</h3>
+                    <div class="price">$899</div>
+                    <ul class="features">
+                        <li>Everything in General</li>
+                        <li>Access to technical workshops</li>
+                        <li>Exclusive networking events</li>
+                        <li>Premium swag bag</li>
+                    </ul>
+                    <div class="qty-stepper">
+                        <button class="qty-btn minus" data-tier="pro">−</button>
+                        <span class="qty-val" id="qty-pro">0</span>
+                        <button class="qty-btn plus" data-tier="pro">+</button>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <h3>VIP All-Access</h3>
+                    <div class="price">$1499</div>
+                    <ul class="features">
+                        <li>Everything in Pro</li>
+                        <li>VIP lounge access</li>
+                        <li>1-on-1 speaker meet & greets</li>
+                        <li>Invitation to speaker dinner</li>
+                    </ul>
+                    <div class="qty-stepper">
+                        <button class="qty-btn minus" data-tier="vip">−</button>
+                        <span class="qty-val" id="qty-vip">0</span>
+                        <button class="qty-btn plus" data-tier="vip">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="checkout-sidebar">
+                <h3>Order Summary</h3>
+                <div class="order-items" id="orderItems">
+                    <div class="empty-cart">Select a ticket to begin.</div>
+                </div>
+                
+                <div class="total-row">
+                    <span>Total Due</span>
+                    <span id="orderTotal">$0</span>
+                </div>
+
+                <form id="checkoutForm" novalidate>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <label style="margin-top: 16px; display: block;">Payment Details</label>
+                    <div class="form-group">
+                        <input type="text" id="cardNumber" required placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="expiry" required placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="cvv" required placeholder="CVV" maxlength="4">
+                        </div>
+                    </div>
+                    
+                    <span class="error-msg" id="formError">Please fill out all fields correctly.</span>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="checkoutBtn" disabled>Complete Purchase</button>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <h2>Order Confirmed!</h2>
+            <p>Thank you, <span id="confName"></span>. We've sent your tickets to <span id="confEmail" class="accent-text"></span>.</p>
+            
+            <div class="ticket-stub">
+                <div class="stub-details">
+                    <h3>BuildCon 2025 Pass</h3>
+                    <p id="confTiers"></p>
+                </div>
+                <div class="qr-code">
+                    <div class="qr-dot top-left"></div>
+                    <div class="qr-dot top-right"></div>
+                    <div class="qr-dot bottom-left"></div>
+                    <div class="qr-inner">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="window.location.reload()" style="width: 100%; margin-top: 24px;">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
